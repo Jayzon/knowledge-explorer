@@ -84,6 +84,11 @@ html,body{
   width:6px;height:6px;border-radius:50%;background:var(--gold);
   box-shadow:0 0 6px var(--gold),0 0 18px rgba(218,175,95,0.25);
 }
+#masthead .subtitle{
+  font-family:var(--font-mono);font-size:10px;
+  letter-spacing:0.6px;color:var(--text-dim);
+  display:none;
+}
 #masthead .right-group{
   display:flex;align-items:center;gap:14px;
 }
@@ -171,8 +176,8 @@ html,body{
   font-family:var(--font-mono);font-size:11px;margin-bottom:8px;
 }
 #detail .detail-meta .meta-key{color:var(--text-dim);text-transform:uppercase;letter-spacing:0.8px;}
-#detail .detail-meta .meta-val{color:var(--text);text-align:right;}
-#detail .detail-meta a{color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(86,200,216,0.25);}
+#detail .detail-meta .meta-val{color:var(--text);text-align:right;max-width:60%;}
+#detail .detail-meta a{color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(86,200,216,0.25);word-break:break-all;}
 #detail .detail-meta a:hover{border-bottom-color:var(--cyan);}
 
 /* Hint */
@@ -199,6 +204,9 @@ html,body{
     transform:translateY(100%);border-left:none;border-top:1px solid var(--border-dim);}
   #detail.open{transform:translateY(0);}
 }
+@media(min-width:861px){
+  #masthead .subtitle{display:block;}
+}
 @media(max-width:480px){
   #masthead{padding:0 14px;height:46px;}
   #masthead .brand{font-size:13px;}
@@ -213,6 +221,7 @@ html,body{
 <div id="masthead">
   <div class="left-group">
     <div class="brand"><span class="sigil"></span>JASON AUSBORN</div>
+    <div class="subtitle">Independent Researcher · 30-Year Software Engineer · Quantum Computing</div>
     <div id="breadcrumb"></div>
   </div>
   <div class="right-group">
@@ -237,7 +246,7 @@ html,body{
 
 <div id="hint">Click a circle to explore · Drag to pan · Scroll to zoom</div>
 
-<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
 // ============================================================
 //  THEME
@@ -261,173 +270,121 @@ function toggleTheme() {
 })();
 
 // ============================================================
-//  DATA — corrected category assignments
+//  DATA
 // ============================================================
 const PORTFOLIO = {
   name: "Jason Ausborn",
   color: "#1a2030",
   children: [
     {
-      name: "Quantum Computing",
+      name: "Quantum Computing\nResearch",
       color: "#b8922a",
-      desc: "Independent research into quantum circuit design, novel factorization approaches, and bridging the simulation-to-hardware gap — all through the lens of a builder seeking practical quantum advantage.",
+      desc: "Independent research into quantum circuit design, novel factorization approaches, and bridging the simulation-to-hardware gap — seeking practical quantum advantage through builder intuition and spectral reasoning.",
       children: [
-        { name: "Analog Phase\nEncoding", size: 18, color: "#c8a230", category: "Published Research",
-          desc: "<p>A photonic quantum circuit using <strong>Hadamard → PhaseShift → QFT</strong> that returns both a quantized integer and a continuous fractional remainder from a single measurement.</p><p>The Dirichlet kernel inversion is solved to <strong>machine precision via Brent's method</strong>, yielding more information per measurement than standard QPE. Verified via PennyLane statevector simulation.</p>",
-          meta: { Platform: "OSF Preprints", Status: "Published", Stack: "PennyLane, NumPy, Brent's method", Precision: "Machine precision (statevector context)" } },
-        { name: "Quantum\nChord Search", size: 16, color: "#c8a230", category: "Published Research",
-          desc: "<p>QPE repurposed as a <strong>search strategy using guitar-tuning intuition</strong>: wrong-answer states receive irrational phase rotations ('detuned strings') causing spectral leakage across QFT bins, while the target receives a clean rational phase ('pure tone') producing a sharp spectral peak.</p><p>Achieves <strong>96.6% target identification confidence</strong>. Now exploring forcing quantum errors into predictable spectral bands — 'a known key' — for noise-adapted quantum error correction.</p>",
+        { name: "Quantum\nChord Search", size: 18, color: "#c8a230", category: "Research",
+          desc: "<p>QPE repurposed as a <strong>search strategy using guitar-tuning intuition</strong>: wrong-answer states receive irrational phase rotations causing spectral leakage across QFT bins, while the target receives a clean rational phase producing a sharp spectral peak.</p><p>Achieves <strong>96.6% target identification confidence</strong>. Currently exploring forcing quantum errors into predictable spectral bands for noise-adapted quantum error correction.</p>",
           meta: { Platform: "PennyLane", Confidence: "96.6%", Insight: "Guitar chord framing as quantum reasoning tool", "Next Step": "Noise-adapted QEC via spectral band forcing" } },
-        { name: "Ausborn's\nAlgorithm", size: 14, color: "#c8a230", category: "Published Research",
-          desc: "<p>Gaussian sum quantum phase encoding for factorization. Achieved <strong>100% accuracy on 10-bit semiprimes</strong>. Published on TechRxiv. Iterated through versions v2.0–v2.3, diagnosing that v2.3's base phase circuit was <strong>mathematically equivalent to classical Fermat factorization</strong>.</p><p>Correct next step (v2.4): use base phases as scaffold with Gaussian sample modulation as a perturbation layer.</p>",
-          meta: { Platform: "TechRxiv", Status: "Published", Versions: "v2.0 → v2.3 (v2.4 next)", "Key Insight": "Base phase circuit = Fermat factorization" } },
-        { name: "Odd Square\nResidue", size: 13, color: "#c8a230", category: "Published Research",
-          desc: "<p>Placing a semiprime between consecutive odd perfect squares yields a <strong>reduced fraction whose components carry factor information</strong> recoverable via GCD, with a provable period equal to the smaller prime p.</p><p>Includes a confidence tier system (90/70/40%) that signals intellectual honesty about result strength upfront.</p>",
-          meta: { Platform: "TechRxiv", Status: "Published", Method: "GCD on reduced fractions between odd squares" } },
-        { name: "Global Parity\nBlindness", size: 12, color: "#c8a230", category: "Published Research",
-          desc: "<p>Theorem proving that an <strong>XOR probe on a 9-qubit grid is identical for any state and its global bit-flip</strong>. Proven through a four-lemma structure and verified via PennyLane simulation (max deviation &lt; 6×10⁻¹⁶ across all complement pairs).</p><p>Part of the broader Quantum Tension Grid work exploring relational measurement without collapsing grid qubits.</p>",
-          meta: { Platform: "TechRxiv", Status: "Published", Grid: "9-qubit (3×3)", Proof: "Four-lemma structure" } },
-        { name: "Quantum\nTension Grid", size: 11, color: "#b09228", category: "Research",
+        { name: "Ausborn's\nAlgorithm", size: 16, color: "#c8a230", category: "Published Preprint",
+          desc: "<p>Gaussian sum quantum phase encoding for factorization. Achieved <strong>100% accuracy on 10-bit semiprimes</strong>. Iterated through versions v2.0–v2.3, diagnosing that v2.3's base phase circuit was <strong>mathematically equivalent to classical Fermat factorization</strong>.</p><p>Next iteration (v2.4): use base phases as scaffold with Gaussian sample modulation as a perturbation layer.</p>",
+          meta: { Status: "Published preprint", Versions: "v2.0 → v2.3 (v2.4 next)", "Key Insight": "Base phase circuit = Fermat factorization" } },
+        { name: "Analog Phase\nEncoding", size: 14, color: "#c8a230", category: "Research",
+          desc: "<p>A photonic quantum circuit using <strong>Hadamard → PhaseShift → QFT</strong> that returns both a quantized integer and a continuous fractional remainder from a single measurement.</p><p>The Dirichlet kernel inversion is solved to <strong>machine precision via Brent's method</strong>, yielding more information per measurement than standard QPE. Verified via PennyLane statevector simulation. Mapped to photonic MZI hardware architecture.</p>",
+          meta: { Stack: "PennyLane, NumPy, Brent's method", Precision: "Machine precision (statevector context)", Hardware: "Photonic MZI mapping" } },
+        { name: "Odd Square\nResidue", size: 12, color: "#c8a230", category: "Published Preprint",
+          desc: "<p>Placing a semiprime between consecutive odd perfect squares yields a <strong>reduced fraction whose components carry factor information</strong> recoverable via GCD, with a provable period equal to the smaller prime p.</p><p>Includes a confidence tier system (90/70/40%) that signals result strength upfront.</p>",
+          meta: {  Status: "Published preprint", Method: "GCD on reduced fractions between odd squares" } },
+        { name: "Global Parity\nBlindness", size: 11, color: "#c8a230", category: "Published Preprint",
+          desc: "<p>Theorem proving that an <strong>XOR probe on a 9-qubit grid produces identical results for any state and its global bit-flip</strong>. Proven through a four-lemma structure and verified via PennyLane simulation (max deviation &lt; 6×10⁻¹⁶ across all complement pairs).</p>",
+          meta: { Status: "Published preprint", Grid: "9-qubit (3×3)", Proof: "Four-lemma structure" } },
+        { name: "Quantum\nTension Grid", size: 10, color: "#b09228", category: "Research",
           desc: "<p>A probe qubit sweeps a 3×3 grid via parity gates to read <strong>relational tension without collapsing grid qubits</strong>. Proven 512→2 complement-pair narrowing and the 8-edge minimum for perfect discrimination.</p>",
           meta: { Method: "Probe qubit + parity gates", Result: "512→2 narrowing", Discrimination: "8-edge minimum" } },
-        { name: "Human\nEar VQE", size: 10, color: "#b09228", category: "Research",
-          desc: "<p>Using <strong>human auditory perception (beating frequencies) as a cost function</strong> for variational quantum eigensolvers. Interactive browser-based widgets for H₂ and LiH molecules with Web Audio API and PennyLane lookup tables.</p><p>The listener literally hears when the quantum circuit converges — beating frequencies smooth out as the variational parameters approach the ground state.</p>",
+        { name: "Human\nEar VQE", size: 9, color: "#b09228", category: "Research",
+          desc: "<p>Using <strong>human auditory perception (beating frequencies) as a cost function</strong> for variational quantum eigensolvers. Interactive browser-based widgets for H₂ and LiH molecules with Web Audio API and PennyLane lookup tables.</p><p>The listener hears when the quantum circuit converges — beating frequencies smooth out as variational parameters approach the ground state.</p>",
           meta: { Molecules: "H₂, LiH", Interface: "Web Audio API + PennyLane", Concept: "Auditory convergence feedback" } },
-        { name: "Phonon Bus\nArchitecture", size: 7, color: "#98802a", category: "Idea",
-          desc: "<p>An exploration of using phonon modes as a shared communication bus between qubits — part of broader investigations into mobile qubits (neutral-atom optical tweezers) and analog vs. digital quantum computing paradigms.</p>",
-          meta: { Stage: "Conceptual exploration" } },
-        { name: "Two-Signal\nResidue Reading", size: 6, color: "#98802a", category: "Idea",
-          desc: "<p>A framework for extracting classical information using two measurement signals without additional qubit collapse — exploring the boundary between quantum and classical information extraction.</p>",
-          meta: { Stage: "Conceptual exploration" } },
-        { name: "CV Quantum\nComputing", size: 8, color: "#98802a", category: "Exploration",
-          desc: "<p>Exploring <strong>continuous variable quantum computing</strong> and the truncation problem — the insight that photonic hardware doesn't simulate the wave, it <em>is</em> the wave. A physical chip doesn't run out of memory because a laser pulse has 100 photons instead of 10.</p><p>The advantage isn't speed — it's whether the machine can hold the problem correctly.</p>",
+        { name: "CV Quantum\nComputing", size: 7, color: "#98802a", category: "Exploration",
+          desc: "<p>Exploring <strong>continuous variable quantum computing</strong> and the truncation problem — photonic hardware doesn't simulate the wave, it <em>is</em> the wave. A physical chip doesn't run out of memory because a laser pulse has 100 photons instead of 10.</p>",
           meta: { Stage: "Active exploration", Focus: "Photonic QC, truncation bypass", Connection: "Analog Phase Encoding, GP for Photonic Circuits" } },
-        { name: "Spherical Qubit\nMeasurement", size: 5, color: "#98802a", category: "Idea",
-          desc: "<p>Hypothetical concept: controlling electron spin via a <strong>perfect sphere of magnets and microwave</strong>, applying identical fields from all directions simultaneously. Exploring whether balanced measurement from all directions could capture state without collapse.</p>",
-          meta: { Stage: "Thought experiment", Connection: "Measurement problem, quantum Zeno effect" } }
+        { name: "Phonon Bus\nArchitecture", size: 5, color: "#98802a", category: "Concept",
+          desc: "<p>Exploring phonon modes as a shared communication bus between qubits — part of broader investigations into mobile qubits (neutral-atom optical tweezers) and analog vs. digital quantum computing paradigms.</p>",
+          meta: { Stage: "Conceptual exploration" } }
       ]
     },
     {
       name: "Genetic\nProgramming",
       color: "#1a8a68",
-      desc: "Evolving algorithms autonomously — from integer factorization pipelines to photonic quantum circuits to LLM reasoning enhancement. The through-line is letting computation discover structure that humans haven't prescribed.",
+      desc: "Evolving algorithms autonomously — from integer factorization pipelines to photonic quantum circuits to LLM reasoning enhancement. Letting computation discover structure that humans haven't prescribed.",
       children: [
-        { name: "Mathosome Factory\n/ KRM-GP", size: 18, color: "#28a880", category: "Published Research",
-          desc: "<p>A genetic programming system that <strong>evolves mathematical pipelines (MathGenes)</strong> for problems like integer factorization. Achieved <strong>100% success on 90 test cases</strong> across 36–80 bit semiprimes, outperforming cluster-based benchmarks on a single CPU thread with minimal memory.</p><p>This is roughly two years of bootstrapped research — autonomous algorithm discovery as a first-class computational paradigm.</p>",
-          meta: { Platform: "TechRxiv", Status: "Published", "Success Rate": "100% on 90 test cases", "Bit Range": "36–80 bit semiprimes", Hardware: "Single CPU thread" } },
+        { name: "Mathosome Factory\n/ KRM-GP", size: 20, color: "#28a880", category: "Published Preprint",
+          desc: "<p>A genetic programming system that <strong>evolves mathematical pipelines (MathGenes)</strong> for problems like integer factorization. Achieved <strong>100% success on 90 test cases</strong> across 36–80 bit semiprimes, outperforming cluster-based benchmarks on a single CPU thread with minimal memory.</p><p>Two years of bootstrapped research — autonomous algorithm discovery as a first-class computational paradigm. Companion code published on GitHub.</p>",
+          meta: { Platform: "TechRxiv", Status: "Published preprint", "Success Rate": "100% on 90 test cases", "Bit Range": "36–80 bit semiprimes", Hardware: "Single CPU thread", Code: "github.com/Jayzon/mathosomes-factorization, Link: "https://www.techrxiv.org/doi/full/10.36227/techrxiv.177220005.55598833/v1" } },
         { name: "GP for Photonic\nCircuits", size: 14, color: "#28a880", category: "Research",
-          desc: "<p>Genetic programming applied to <strong>quantum photonic circuit discovery</strong> — specifically finding the LiH ground state via Clements MZI mesh optimization. Achieved <strong>chemical accuracy with 66% photon transmission</strong> and only 4 active MZIs.</p><p>Potentially novel in combining autonomous circuit discovery with native Clements mesh optimization for molecular simulation on photonic hardware.</p>",
+          desc: "<p>Genetic programming applied to <strong>quantum photonic circuit discovery</strong> — finding the LiH ground state via Clements MZI mesh optimization. Achieved <strong>chemical accuracy with 66% photon transmission</strong> and only 4 active MZIs.</p><p>Combines autonomous circuit discovery with native Clements mesh optimization for molecular simulation on photonic hardware.</p>",
           meta: { Molecule: "LiH", Accuracy: "Chemical accuracy", Transmission: "66% photon", "Active MZIs": "4", Method: "Clements mesh + GP" } },
-        { name: "Directional Truth\n(GP + LLM)", size: 14, color: "#22946e", category: "Active Experiment",
-          desc: "<p>An active local-machine experiment combining genetic programming with <strong>LLM fine-tuning on Qwen 2.5 1.5B</strong>. The technique trains on verified arithmetic paired with derived directional comparisons to build operator-level intuition.</p><p>Framed as an open hypothesis: can 'directional comparisons' — knowing that 7×8 > 7×7 without computing either — bootstrap genuine mathematical reasoning in a small model? Uses GSM8K regression guard.</p>",
-          meta: { Model: "Qwen 2.5 1.5B", Method: "Verified arithmetic + directional comparisons", Stage: "Active experiment, benchmarking", Guard: "GSM8K regression" } },
-        { name: "Trading Strategy\nDiscovery", size: 8, color: "#1e8a62", category: "Application",
-          desc: "<p>Exploring GP for <strong>autonomous trading strategy discovery</strong> — evolving algorithms from historical price data rather than hand-tuning parameters. Built on years of hands-on MQL3/MQL4 expert advisor and indicator development for MetaTrader.</p><p>Algorithms aren't tweaked to fit data, they're discovered through evolution. Addresses the classic overfitting trap through walk-forward validation and structural diversity.</p>",
-          meta: { Stage: "Explored", Method: "GP-evolved strategies, walk-forward validation", Foundation: "Dozens of MQL3/MQL4 EAs and indicators" } }
-      ]
-    },
-    {
-      name: "Philosophy &\nFrameworks",
-      color: "#6a5a9a",
-      desc: "The conceptual layer beneath the technical work — questioning what measurement means, how symbols relate to logic, and whether completeness is always frame-dependent. Guitar as a thinking tool lives here.",
-      children: [
-        { name: "Scales Within\nScales", size: 14, color: "#8878b0", category: "Published Research",
-          desc: "<p><strong>Scale-Relative Topology (SRT)</strong> — arguing that conceptual completeness is frame-dependent by necessity, and that Bell and Einstein were each measuring different halves of the same system.</p><p>The framework proposes that superposition is a measurement resolution artifact and entanglement operates within sub-container geometry. Published on <strong>OSF Preprints</strong>. The core claim: what counts as 'complete' depends on which scale you're observing from.</p>",
-          meta: { Platform: "OSF Preprints", Status: "Published", Framework: "Scale-Relative Topology", "Key Claim": "Bell and Einstein both correct at different scales" } },
-        { name: "Consciousness\nFramework", size: 10, color: "#7a6aa0", category: "Framework",
-          desc: "<p>Consciousness as a <strong>contained energy system with an input/output loop</strong>. Intelligence as emergent interference pattern complexity. Memory as physical restructuring of container geometry.</p><p>Conservation of energy as the active mechanism — not a metaphor but a literal physical constraint shaping what 'awareness' can be.</p>",
-          meta: { Stage: "Conceptual framework" } },
-        { name: "Grid Creates\nDebt", size: 9, color: "#7a6aa0", category: "Principle",
-          desc: "<p>The principle that <strong>discrete representations manufacture residues</strong> — any time you impose a grid on continuous reality, you create measurement debt. This frames quantum measurement, numerical precision, and even philosophical completeness as instances of the same structural phenomenon.</p>",
-          meta: { Stage: "Recurring principle across research" } },
-        { name: "Symbols ≠\nLogic", size: 8, color: "#7a6aa0", category: "Principle",
-          desc: "<p>A foundational stance: the symbols we use to represent logical relationships are not the relationships themselves. Conflating notation with mechanism is a persistent source of error in mathematics, physics, and computer science.</p>",
-          meta: { Stage: "Philosophical position" } },
-        { name: "Number\nGeometry", size: 8, color: "#7a6aa0", category: "Exploration",
-          desc: "<p>The idea that <strong>each number has its own natural geometry</strong> — that base-10 is a lossy encoding and different mathematical objects have 'home geometries' we force through alien coordinate systems. Connects to p-adic numbers and the local-global principle.</p><p>Example: 1/3 = 0.333... in base 10, but 0.4 exactly in base 12. The residue is representational, not mathematical.</p>",
-          meta: { Stage: "Active philosophical thread", Connection: "Grid Creates Debt, measurement problem" } },
-        { name: "Triangular &\nSquare Numbers", size: 7, color: "#7a6aa0", category: "Exploration",
-          desc: "<p>Exploring the geometric relationship between triangular and square numbers — how two right triangles form a square, and the gap (pronic numbers, n² + n) between triangular sums and perfect squares. Connected to deeper questions about <strong>the shape of the number line</strong> itself.</p>",
-          meta: { Stage: "Exploratory", Connection: "Number Geometry, factorization" } },
-        { name: "Semiprime\nBoundary Framework", size: 8, color: "#7a6aa0", category: "Exploration",
-          desc: "<p>Organizing odd composites by digit length to explore semiprime structure through number theory. <strong>9 as uniquely special</strong> — a prime power (3²) rather than a product of distinct primes. The open hard case: large balanced semiprimes where both factors are close in magnitude.</p>",
-          meta: { Stage: "Active exploration", Focus: "Boundary framework for odd composites", "Special Case": "9 = 3² (prime power, not distinct-factor semiprime)" } },
-        { name: "Guitar as\nReasoning Tool", size: 9, color: "#8878b0", category: "Cognitive Framework",
-          desc: "<p>Guitar isn't just a hobby — it's Jason's <strong>primary reasoning framework for quantum concepts</strong>. The Quantum Chord Search uses guitar tuning intuition directly. Detuned strings = spectral leakage. Pure tones = sharp peaks. The instrument is a thinking tool, not a metaphor.</p>",
-          meta: { Connection: "Quantum Chord Search, spectral reasoning", Role: "Primary conceptual framework, genuine cognitive tool" } }
+        { name: "Directional Truth\n(GP + LLM)", size: 12, color: "#22946e", category: "Active Experiment",
+          desc: "<p>A local-machine experiment combining genetic programming with <strong>LLM fine-tuning on Qwen 2.5 1.5B</strong>. Trains on verified arithmetic paired with derived directional comparisons to build operator-level intuition.</p><p>Open hypothesis: can 'directional comparisons' — knowing that 7×8 > 7×7 without computing either — bootstrap genuine mathematical reasoning in a small model? Uses GSM8K regression guard.</p>",
+          meta: { Model: "Qwen 2.5 1.5B", Method: "Verified arithmetic + directional comparisons", Stage: "Active experiment", Guard: "GSM8K regression" } },
+        { name: "Trading Strategy\nDiscovery", size: 7, color: "#1e8a62", category: "Application",
+          desc: "<p>GP for <strong>autonomous trading strategy discovery</strong> — evolving algorithms from historical price data rather than hand-tuning. Built on years of MQL3/MQL4 expert advisor development for MetaTrader.</p><p>Addresses the classic overfitting trap through walk-forward validation and structural diversity.</p>",
+          meta: { Stage: "Explored", Method: "GP-evolved strategies, walk-forward validation", Foundation: "Dozens of MQL3/MQL4 EAs" } }
       ]
     },
     {
       name: "Engineering &\nInfrastructure",
       color: "#2a8a9a",
-      desc: "30+ years of enterprise software engineering — the builder layer underpinning everything else. From DoD expert systems and algorithmic trading to WebRTC standards contributions to modern cloud-native platforms.",
+      desc: "30+ years of enterprise software engineering — from DoD expert systems and algorithmic trading to WebRTC standards contributions to modern cloud-native platforms. The builder layer underpinning everything else.",
       children: [
-        { name: "Enterprise\nSoftware", size: 16, color: "#3aa0b0", category: "Career (30+ Years)",
-          desc: "<p><strong>30+ years of enterprise software engineering</strong> spanning the full stack. Multi-tier systems, rapid application development, CRUD interfaces, custom ORMs, and scalable database designs across MariaDB, MySQL, MSSQL, PostgreSQL, and graph databases.</p><p>Languages across the career include JavaScript/TypeScript, C#/.NET, Python, Node.js, PHP, C/C99, SQL, and MQL.</p>",
-          meta: { Experience: "30+ years", Focus: "Full-stack enterprise", Languages: "JS/TS, C#, Python, Node.js, PHP, C/C99, SQL, MQL", Databases: "MySQL, MariaDB, PostgreSQL, MSSQL, StarDog" } },
-        { name: "VP of Engineering\n(FRONTdoor)", size: 14, color: "#3aa0b0", category: "Career",
-          desc: "<p><strong>VP of Engineering & Principal Systems Architect</strong> at The FRONTdoor Collective (2021–2024). Led technical development of a logistics platform MVP supporting multi-location parcel center operations.</p><p>Built custom tracking number generators, label generation systems, advanced constraint engines for Vehicle Routing Problem optimization, and managed offshore development teams using Agile methodologies.</p>",
-          meta: { Role: "VP of Engineering", Company: "The FRONTdoor Collective", Period: "2021–2024", Focus: "Logistics platform, VRP optimization" } },
-        { name: "Comprehension\nApplications", size: 11, color: "#3aa0b0", category: "Career",
-          desc: "<p><strong>VP & Co-Founder</strong> at Comprehension Applications Inc. (2008–2011). Co-founded a company focusing on proprietary AI and data processing technologies.</p><p>Designed enterprise AI infrastructure using virtualized environments for data extraction, comprehension, and efficient storage. Developed government expert systems used by federal agencies for automated workflow generation.</p>",
+        { name: "Enterprise\nSoftware", size: 20, color: "#3aa0b0", category: "Career (30+ Years)",
+          desc: "<p><strong>30+ years of enterprise software engineering</strong> spanning the full stack. Multi-tier systems, rapid application development, CRUD interfaces, custom ORMs, and scalable database designs across MariaDB, MySQL, MSSQL, PostgreSQL.</p><p>Languages across the career include JavaScript/TypeScript, C#/.NET, Python, Node.js, PHP, C/C99, SQL, and MQL.</p>",
+          meta: { Experience: "30+ years", Focus: "Full-stack enterprise", Languages: "JS/TS, C#, Python, Node.js, PHP, C/C99, SQL, MQL", Databases: "MySQL, MariaDB, PostgreSQL, MSSQL" } },
+        { name: "VP of Engineering\n(FRONTdoor)", size: 18, color: "#3aa0b0", category: "Career (2021–2024)",
+          desc: "<p><strong>VP of Engineering & Principal Systems Architect</strong> at The FRONTdoor Collective (2021–2024). Joined as the second employee and built the entire technical platform from scratch.</p><p>Designed and built a relational database, then a full logistics platform for multi-location parcel center operations including package tracking, scanning station software for facilities, a mobile app for loadout and sortation, custom tracking number generation technology, and Dell logistics integrations.</p><p>The platform ran remotely with performance fast enough to eliminate the need for local software installations, enabling scalable operations across locations. Also managed offshore development teams using Agile methodologies and built advanced constraint engines for Vehicle Routing Problem optimization.</p>",
+          meta: { Role: "VP of Engineering (2nd employee)", Company: "The FRONTdoor Collective", Period: "2021–2024", Built: "Database, logistics platform, scanning stations, mobile app, tracking number system, Dell integration", Architecture: "Remote-first, no local installations needed" } },
+        { name: "Comprehension\nApplications", size: 12, color: "#3aa0b0", category: "Career (2008–2011)",
+          desc: "<p><strong>VP & Co-Founder</strong> at Comprehension Applications Inc. (2008–2011). Co-founded a company focused on proprietary AI and data processing technologies.</p><p>Designed enterprise AI infrastructure using virtualized environments for data extraction, comprehension, and efficient storage. Developed government expert systems used by federal agencies for automated workflow generation.</p>",
           meta: { Role: "VP / Co-Founder", Period: "2008–2011", Focus: "AI/NLP, government expert systems" } },
-        { name: "Nerd Toolbox\nConsulting", size: 12, color: "#348a9a", category: "Business (2001–2021)",
-          desc: "<p><strong>Founder & Solutions Architect</strong> of Nerd Toolbox Consulting (2001–2021). Two decades of custom software and database solutions across private and public sectors, including government contracts.</p><p>Delivered enterprise systems for government agencies (including the DoD SOW Generator), AI/NLP prototypes, automated trading systems with MQL4, financial indicators, and multi-tier applications.</p>",
+        { name: "Nerd Toolbox\nConsulting", size: 14, color: "#348a9a", category: "Business (2001–2021)",
+          desc: "<p><strong>Founder & Solutions Architect</strong> of Nerd Toolbox Consulting (2001–2021). Two decades of custom software and database solutions across private and public sectors, including government contracts.</p><p>Delivered enterprise systems for government agencies, AI/NLP prototypes, automated trading systems with MQL4, financial indicators, and multi-tier applications.</p>",
           meta: { Period: "2001–2021", Sectors: "Private, public, government", Focus: "Custom software, databases, AI, trading, consulting" } },
-        { name: "WebRTC W3C\nStandard", size: 11, color: "#3aa0b0", category: "Contribution",
-          desc: "<p>Contributed to the <strong>W3C WebRTC standard</strong> — real-time communication in the browser, now used by virtually every video calling platform. Contributions acknowledged by Google and Microsoft.</p>",
-          meta: { Organization: "W3C", Standard: "WebRTC", Recognition: "Acknowledged by Google & Microsoft" } },
-        { name: "Database\nArchitecture", size: 13, color: "#3aa0b0", category: "Core Skill",
-          desc: "<p>Deep expertise in <strong>relational database design</strong> across MySQL, MariaDB, PostgreSQL, MSSQL, and graph databases (StarDog). Includes custom ORM development, schema optimization, indexing strategy, and big data processing pipelines.</p><p>Database design is the foundation layer for nearly every system built over 30 years.</p>",
-          meta: { Databases: "MySQL, MariaDB, PostgreSQL, MSSQL, StarDog", Skills: "Schema design, custom ORMs, indexing, big data", Span: "30+ years" } },
+        { name: "WebRTC W3C\nStandard", size: 14, color: "#3aa0b0", category: "Standards Contribution",
+          desc: "<p>Contributed to the <strong>W3C WebRTC standard</strong> — defining Web IDL definitions for Object Real-Time Communications API, the foundation of real-time browser communication now used by virtually every video calling platform.</p>",
+          meta: { Organization: "W3C", Standard: "WebRTC (Object RTC API)", Recognition: "Acknowledged by Google & Microsoft authors", Contribution: "Web IDL definitions" } },
+        { name: "Database\nArchitecture", size: 14, color: "#3aa0b0", category: "Core Skill",
+          desc: "<p>Deep expertise in <strong>relational database design</strong> across MySQL, MariaDB, PostgreSQL, and MSSQL. Includes custom ORM development, schema optimization, indexing strategy, and big data processing pipelines.</p><p>Database design is the foundation layer for nearly every system built over 30 years.</p>",
+          meta: { Databases: "MySQL, MariaDB, PostgreSQL, MSSQL", Skills: "Schema design, custom ORMs, indexing, big data", Span: "30+ years" } },
         { name: "C# / .NET\nSystems", size: 11, color: "#348a9a", category: "Core Skill",
-          desc: "<p>Years of production work in <strong>C# and the .NET ecosystem</strong> — enterprise applications, Windows services, COM Interop automation, and API development. Used across government contracts, financial systems, and internal tooling.</p><p>The COM Interop expertise was critical for the DoD SOW Generator and other document automation systems.</p>",
+          desc: "<p>Years of production work in <strong>C# and the .NET ecosystem</strong> — enterprise applications, Windows services, COM Interop automation, and API development. Used across government contracts, financial systems, and internal tooling.</p>",
           meta: { Stack: ".NET Framework, C#, COM Interop", Applications: "Government, finance, document automation" } },
-        { name: "Cloud &\nDevOps", size: 10, color: "#348a9a", category: "Infrastructure",
-          desc: "<p>Docker, GCP, GitLab CI/CD, Cloud Run — the <strong>modern infrastructure toolkit</strong> applied across personal research projects and professional work. Experience across Google, Amazon, Microsoft, and IBM cloud environments.</p>",
-          meta: { Stack: "Docker, GCP, GitLab CI/CD, Cloud Run", Clouds: "GCP, AWS, Azure, IBM" } },
-        { name: "MQL Expert\nAdvisors", size: 14, color: "#348a9a", category: "Career (2000s–2010s)",
-          desc: "<p>Extensive body of work in <strong>MQL3 and MQL4</strong> building automated trading systems for MetaTrader. Wrote dozens of expert advisors, custom indicators, and scripts covering trend-following, mean-reversion, breakout detection, and multi-timeframe analysis.</p><p>Heavier production in MQL4 where the platform matured. A direct precursor to the GP-evolved trading strategy research.</p>",
-          meta: { Languages: "MQL3, MQL4", Platform: "MetaTrader 4", Output: "Expert Advisors, Indicators, Scripts", Volume: "Dozens of systems" } },
         { name: "DoD SOW\nGenerator", size: 12, color: "#3aa0b0", category: "Career (Government)",
           desc: "<p>Built an <strong>expert system for the Department of Defense</strong> that automated Statement of Work generation. Used COM Interop to programmatically drive Microsoft Word and Excel, assembling complex contract documents from structured rule sets and templates.</p>",
           meta: { Client: "Department of Defense", Method: "Expert system + COM Interop", Language: "C# / .NET" } },
         { name: "Government\nContracting", size: 11, color: "#3aa0b0", category: "Career",
-          desc: "<p>Contributed to <strong>multi-million dollar federal contract wins</strong> through technical proposal writing, system architecture design, and RFP response development. Worked in proposal war rooms with large companies assembling complex bids under deadline pressure.</p>",
+          desc: "<p>Contributed to <strong>multi-million dollar federal contract wins</strong> through technical proposal writing, system architecture design, and RFP response development. Worked in proposal war rooms assembling complex bids under deadline pressure.</p>",
           meta: { Scale: "Multi-million dollar contracts", Role: "Technical lead, proposal writer" } },
-        { name: "Early AI &\nSearch Engines", size: 9, color: "#348a9a", category: "Career",
-          desc: "<p>Early work in AI and search engine technology <strong>predating major platforms</strong> — including natural language processing prototypes and content analysis applications. Part of the generation that built the infrastructure layer the current AI wave runs on.</p>",
-          meta: { Era: "Pre-Google/pre-modern-ML", Focus: "NLP, content analysis, search" } },
-        { name: "Real-Time Forex\non Twitter", size: 10, color: "#348a9a", category: "Project (Early Twitter Era)",
+        { name: "MQL Expert\nAdvisors", size: 12, color: "#348a9a", category: "Career (2000s–2010s)",
+          desc: "<p>Extensive body of work in <strong>MQL3 and MQL4</strong> building automated trading systems for MetaTrader. Wrote dozens of expert advisors, custom indicators, and scripts covering trend-following, mean-reversion, breakout detection, and multi-timeframe analysis.</p>",
+          meta: { Languages: "MQL3, MQL4", Platform: "MetaTrader 4", Volume: "Dozens of systems" } },
+        { name: "Real-Time Forex\non Twitter", size: 9, color: "#348a9a", category: "Project (Early Twitter Era)",
           desc: "<p>One of the first people to push <strong>real-time forex trading data on Twitter</strong> when the standard public feed was delayed by 15 minutes. Used DDE (Dynamic Data Exchange) with C99-style MQL code to pull live price data, piped through a C# application hitting Twitter's API when it was brand new.</p>",
-          meta: { Stack: "MQL (C99-style), DDE, C#, Twitter API", Era: "Early Twitter (late 2000s)", Innovation: "First real-time forex data on Twitter" } },
-        { name: "Local AI\nAgent Platform", size: 9, color: "#348a9a", category: "Project",
+          meta: { Stack: "MQL (C99-style), DDE, C#, Twitter API", Era: "Early Twitter (late 2000s)" } },
+        { name: "Cloud &\nDevOps", size: 10, color: "#348a9a", category: "Infrastructure",
+          desc: "<p>Docker, GCP, GitLab CI/CD, Cloud Run — the <strong>modern infrastructure toolkit</strong> applied across personal projects and professional work. Experience across Google, Amazon, Microsoft, and IBM cloud environments. Built and deployed Ghost CMS on GCP Cloud Run with Cloud SQL and Cloud Storage.</p>",
+          meta: { Stack: "Docker, GCP, GitLab CI/CD, Cloud Run", Clouds: "GCP, AWS, Azure, IBM" } },
+        { name: "Local AI\nAgent Platform", size: 8, color: "#348a9a", category: "Project",
           desc: "<p>A Python agent with file/shell tools, <strong>command blocklist, workspace jail, and confirmation gates</strong>. Using Qwen 2.5 Coder 7B via Ollama — fully local AI tooling with proper sandboxing.</p>",
           meta: { Model: "Qwen 2.5 Coder 7B", Runtime: "Ollama", Security: "Blocklist + workspace jail + confirmation gates" } },
-        { name: "NetView", size: 7, color: "#2e7a8a", category: "Project",
-          desc: "<p>Real-time network connection visualizer using <strong>D3.js circle packing</strong> — repurposing a cryptocurrency bubble chart for local network monitoring. Node.js/Express backend with Socket.IO pushing live connection data.</p>",
-          meta: { Stack: "D3.js, Node.js, Express, Socket.IO", Status: "Built" } },
-        { name: "Hardware\nDiagnostics", size: 11, color: "#2e7a8a", category: "Career (Hardware)",
-          desc: "<p>Hands-on hardware work spanning decades. <strong>Functional debug on Primestar satellite receivers at the board level.</strong> Lead PC technician at an HP manufacturing facility. Set up LG Electronics' laptop repair department from scratch.</p><p>Also built an actual elevator. The range of physical systems touched is part of what makes the jump to quantum hardware intuition less of a leap than it looks.</p>",
-          meta: { Roles: "Board-level debug, lead technician, department buildout", Companies: "Primestar, HP, LG Electronics", "Also": "Built an actual elevator" } },
+        { name: "Hardware\nDiagnostics", size: 10, color: "#2e7a8a", category: "Career (Hardware)",
+          desc: "<p>Hands-on hardware work spanning decades. <strong>Functional debug on Primestar satellite receivers at the board level.</strong> Lead PC technician at an HP manufacturing facility. Set up LG Electronics' laptop repair department from scratch. Built an actual elevator.</p>",
+          meta: { Roles: "Board-level debug, lead technician, department buildout", Companies: "Primestar, HP, LG Electronics" } },
         { name: "Fleet & Logistics\nOperations", size: 13, color: "#3aa0b0", category: "Career (Operations)",
-          desc: "<p>Managed <strong>100+ drivers and 60+ vans</strong> through Amazon's delivery pilot program. Handled vehicle maintenance across the entire fleet, coordinated daily routing and operations, and participated in experimental delivery features including Amazon Key.</p><p>Also set up Dell logistics integrations for parcel and supply chain workflows.</p>",
+          desc: "<p>Managed <strong>100+ drivers and 60+ vans</strong> through Amazon's delivery pilot program. Handled vehicle maintenance across the entire fleet, coordinated daily routing and operations, and participated in experimental delivery features including Amazon Key.</p>",
           meta: { Scale: "100+ people, 60+ vehicles", Program: "Amazon delivery pilot", Features: "Amazon Key (car/home access delivery)" } },
-        { name: "Proposal War\nRooms", size: 8, color: "#2e7a8a", category: "Career",
-          desc: "<p>Worked in <strong>proposal war rooms with large enterprises</strong> assembling multi-million dollar government and commercial bids under intense deadline pressure. Collaborative technical writing, architecture diagrams, compliance mapping, and rapid solution design.</p>",
-          meta: { Context: "Enterprise proposal environments", Role: "Technical contributor, solution architect" } },
-        { name: "PHP / Web\nSystems", size: 7, color: "#2e7a8a", category: "Core Skill",
+        { name: "PHP / Web\nSystems", size: 6, color: "#2e7a8a", category: "Core Skill",
           desc: "<p>Early and extensive web development in <strong>PHP</strong> — building content management systems, e-commerce platforms, and custom web applications before the modern framework era.</p>",
           meta: { Era: "Early 2000s onward", Transition: "PHP → Node.js → Next.js" } },
-        { name: "RAD / Code\nOn Time", size: 6, color: "#2e7a8a", category: "Tooling",
-          desc: "<p>Experience with <strong>Code On Time</strong> as a rapid application development tool — converting database schemas into full CRUD applications with minimal hand-coding.</p>",
-          meta: { Tool: "Code On Time", Purpose: "Database-to-CRUD generation" } },
-        { name: "Utility\nEngineering", size: 8, color: "#2e7a8a", category: "Career (Ongoing)",
+        { name: "Utility\nEngineering", size: 7, color: "#2e7a8a", category: "Career (Ongoing)",
           desc: "<p>Hundreds of small-to-medium tools and integrations built across a 30-year career. <strong>LED sign controllers</strong>, <strong>EDI data format parsing</strong>, hardware inventory applications. The common thread: drop into an undefined problem, build the system that solves it, move to the next one.</p>",
-          meta: { Examples: "LED sign control, EDI parsing, hardware inventory, custom utilities", Volume: "Hundreds of projects" } },
-        { name: "U.S. Navy\nService", size: 8, color: "#2e7a8a", category: "Background",
-          desc: "<p>Military service in the <strong>United States Navy</strong> as an Advanced Electronics Technician trained at Naval Submarine School in Groton, CT. Foundational discipline, systems thinking, and electronics expertise that carries through all subsequent work.</p><p>Service-connected disabled veteran. The submarine electronics training instilled a hardware-level understanding of signal processing and systems integration.</p>",
-          meta: { Branch: "U.S. Navy", Training: "Advanced Electronics Technician, Naval Submarine School, Groton CT", Status: "Service-Connected Disabled Veteran" } }
+          meta: { Examples: "LED sign control, EDI parsing, hardware inventory, custom utilities", Volume: "Hundreds of projects" } }
       ]
     },
     {
@@ -439,7 +396,7 @@ const PORTFOLIO = {
           desc: "<p>A collection of <strong>41 AI task tools</strong> with structured outputs combining partially static and partially generative AI data. Outputs include Mermaid diagrams, Chart.js visualizations, markdown content, and formatted text.</p><p>Subscription-based system with free and Pro ($14.99/mo) tiers.</p>",
           meta: { "Tool Count": "41", Stack: "Next.js, TypeScript, Google Gemini", Outputs: "Mermaid, Chart.js, Markdown, structured text", "Pro Price": "$14.99/month" } },
         { name: "Tool\nBuilder", size: 12, color: "#d87848", category: "Product",
-          desc: "<p>A <strong>drag-and-drop AI tool builder</strong> allowing users to design structured outputs that integrate with the backend AI system. Users can create private tools for personal use, with planned team sharing capabilities.</p><p>Part of the bigger vision: a marketplace where tool builders can sell their creations.</p>",
+          desc: "<p>A <strong>drag-and-drop AI tool builder</strong> allowing users to design structured outputs that integrate with the backend AI system. Users can create private tools for personal use, with planned team sharing capabilities.</p>",
           meta: { Interface: "Drag-and-drop, no-code", Status: "In development", Vision: "Creator marketplace with revenue sharing" } },
         { name: "Marketplace\nVision", size: 10, color: "#c86838", category: "Strategy",
           desc: "<p>Future marketplace where tool builders can <strong>sell AI tools with revenue sharing</strong> (25% platform fee). Designed to preserve knowledge, provide income for displaced workers, and create an inclusive monetization ecosystem.</p>",
@@ -450,38 +407,50 @@ const PORTFOLIO = {
       ]
     },
     {
-      name: "Applied\nIdeas",
-      color: "#b04868",
-      desc: "Speculative but grounded applications — taking quantum and engineering principles into environmental and industrial problems.",
+      name: "Philosophy &\nNumber Theory",
+      color: "#6a5a9a",
+      desc: "The conceptual layer beneath the technical work — published frameworks on measurement and completeness, number-theoretic explorations connected to the factorization research, and the role of physical intuition in quantum reasoning.",
       children: [
-        { name: "Resonant\nRecycling", size: 12, color: "#c86080", category: "Concept",
-          desc: "<p>Using <strong>multi-laser systems encoded with elemental signatures</strong> to disaggregate waste materials. Connected to the Quantum Chord Search work — the same spectral discrimination principles applied to physical material separation.</p>",
-          meta: { Stage: "Conceptual", Connection: "Quantum Chord Search spectral methods" } },
-        { name: "Vibration-Based\nWaste Separation", size: 10, color: "#c86080", category: "Concept",
-          desc: "<p><strong>Density separation via resonant jigging</strong> — using vibration frequencies tuned to material density to physically sort mixed waste streams. A mechanical analog to spectral discrimination.</p>",
-          meta: { Stage: "Conceptual", Method: "Resonant jigging" } },
-        { name: "Environmental\nRobotics", size: 9, color: "#b05068", category: "Concept",
-          desc: "<p>Prioritizing robotics for <strong>wildfire prevention, waste processing, and roadside cleanup</strong>. The concept of 'preventive robotics' — robots deployed before disaster rather than after.</p>",
-          meta: { Stage: "Conceptual", Focus: "Wildfire, waste, roadside", Principle: "Preventive robotics" } }
+        { name: "Scale-Relative\nTopology", size: 14, color: "#8878b0", category: "Published Preprint",
+          desc: "<p><strong>Scale-Relative Topology (SRT)</strong> — arguing that conceptual completeness is frame-dependent by necessity, and that Bell and Einstein were each measuring different halves of the same system.</p><p>Proposes that superposition is a measurement resolution artifact and entanglement operates within sub-container geometry.</p>",
+          meta: { Status: "Published preprint", Framework: "Scale-Relative Topology", "Key Claim": "Bell and Einstein both correct at different scales" } },
+        { name: "Grid Creates\nDebt", size: 9, color: "#7a6aa0", category: "Principle",
+          desc: "<p>The principle that <strong>discrete representations manufacture residues</strong> — any time you impose a grid on continuous reality, you create measurement debt. This frames quantum measurement, numerical precision, and philosophical completeness as instances of the same structural phenomenon.</p>",
+          meta: { Stage: "Recurring principle across research" } },
+        { name: "Semiprime\nBoundary Framework", size: 9, color: "#7a6aa0", category: "Number Theory",
+          desc: "<p>Organizing odd composites by digit length to explore semiprime structure through number theory. <strong>9 as uniquely special</strong> — a prime power (3²) rather than a product of distinct primes. The open hard case: large balanced semiprimes where both factors are close in magnitude.</p>",
+          meta: { Stage: "Active exploration", Focus: "Boundary framework for odd composites", "Special Case": "9 = 3² (prime power, not distinct-factor semiprime)" } },
+        { name: "Number\nGeometry", size: 8, color: "#7a6aa0", category: "Number Theory",
+          desc: "<p>The idea that <strong>each number has its own natural geometry</strong> — that base-10 is a lossy encoding and different mathematical objects have 'home geometries' we force through alien coordinate systems. Connects to p-adic numbers and the local-global principle.</p><p>Example: 1/3 = 0.333... in base 10, but 0.4 exactly in base 12. The residue is representational, not mathematical.</p>",
+          meta: { Stage: "Active philosophical thread", Connection: "Grid Creates Debt, measurement problem" } },
+        { name: "Triangular &\nSquare Numbers", size: 6, color: "#7a6aa0", category: "Number Theory",
+          desc: "<p>Exploring the geometric relationship between triangular and square numbers — how two right triangles form a square, and the gap (pronic numbers, n² + n) between triangular sums and perfect squares.</p>",
+          meta: { Stage: "Exploratory", Connection: "Number Geometry, factorization" } },
+        { name: "Guitar as\nReasoning Tool", size: 8, color: "#8878b0", category: "Cognitive Framework",
+          desc: "<p>Guitar as a <strong>primary reasoning framework for quantum concepts</strong>. The Quantum Chord Search uses guitar tuning intuition directly: detuned strings = spectral leakage, pure tones = sharp peaks. The instrument is a cognitive tool for spectral reasoning, not a metaphor.</p>",
+          meta: { Connection: "Quantum Chord Search, spectral reasoning", Role: "Primary conceptual framework" } }
       ]
     },
     {
-      name: "Community &\nEcosystem",
+      name: "Background &\nEducation",
       color: "#3878a8",
-      desc: "Active engagement with Colorado's quantum ecosystem, professional networks, and the broader technical community.",
+      desc: "Military service, formal education, community engagement, and the professional network supporting ongoing research and career development.",
       children: [
-        { name: "Elevate\nQuantum", size: 14, color: "#4890c0", category: "Ecosystem",
-          desc: "<p>Connected to <strong>Elevate Quantum</strong> — the federally designated quantum Tech Hub representing the nation's largest quantum industry cluster across Colorado, New Mexico, and Wyoming. Attended events at Arvada Quantum Commons.</p><p>Actively tracking Q-PAC — the nation's first commercially deployable open architecture quantum system, with QuantWare, Qblox, Maybell, and Q-CTRL hardware stack.</p>",
-          meta: { Role: "Network member", Focus: "Ecosystem engagement, hardware access", Contacts: "Jessi Olson (COO/CFO)" } },
+        { name: "U.S. Navy\nService", size: 16, color: "#4890c0", category: "Military",
+          desc: "<p>Military service in the <strong>United States Navy</strong> as an Advanced Electronics Technician trained at Naval Submarine School in Groton, CT. Foundational discipline, systems thinking, and electronics expertise that carries through all subsequent work.</p><p>Service-connected disabled veteran. The submarine electronics training instilled a hardware-level understanding of signal processing and systems integration.</p>",
+          meta: { Branch: "U.S. Navy", Training: "Advanced Electronics Technician, Naval Submarine School, Groton CT", Status: "Service-Connected Disabled Veteran" } },
+        { name: "Education", size: 12, color: "#4890c0", category: "Formal Education",
+          desc: "<p><strong>Management of Information Systems</strong> at Calhoun College, Huntsville, AL. Combined with Advanced Electronics Technician training from Naval Submarine School, Groton, CT.</p><p>Continuous self-directed study in quantum computing, AI/ML frameworks, and emerging technologies throughout a 30+ year career.</p>",
+          meta: { Degree: "Management of Information Systems", Institution: "Calhoun College, Huntsville AL", Military: "Naval Submarine School, Groton CT" } },
         { name: "TechYeet\nAdvisory Board", size: 10, color: "#4890c0", category: "Community",
-          desc: "<p>Advisory board member for <strong>TechYeet</strong>, a tech community organization with executive clubs, startup support, and professional networking.</p>",
-          meta: { Role: "Advisory Board Member", Focus: "Tech community, startup support" } },
-        { name: "LinkedIn\nPresence", size: 9, color: "#3e80b0", category: "Outreach",
-          desc: "<p>Active on LinkedIn sharing research findings, quantum computing insights, and technical discussions. Uses LinkedIn as primary publication channel given independent researcher status and preprint server limitations.</p>",
-          meta: { Topics: "Quantum research, philosophy, technical writing", Style: "Direct, no em dashes, human voice" } },
-        { name: "Colorado Quantum\nEcosystem", size: 8, color: "#3e80b0", category: "Ecosystem",
-          desc: "<p>Engaged with <strong>Colorado's quantum corridor</strong> — Arvada Quantum Commons, connections to researchers including Archisman Ghosh (Penn State PQC Lab) and Erik Simanis (Cornell/IVE) around quantum's economic accessibility gap.</p>",
-          meta: { Location: "Aurora, Colorado", Network: "Elevate Quantum, Arvada Commons, Penn State PQC Lab" } }
+          desc: "<p>Advisory board member for <strong>TechYeet</strong>, a 5,700+ member tech community organization with executive clubs, startup support, and professional networking.</p>",
+          meta: { Role: "Advisory Board Member", Members: "5,700+", Focus: "Tech community, startup support" } },
+        { name: "Colorado Quantum\nEcosystem", size: 9, color: "#3e80b0", category: "Community",
+          desc: "<p>Engaged with <strong>Colorado's quantum corridor</strong> and the broader initiative to grow the quantum ecosystem in Colorado to create new jobs. Connected with researchers and industry members working toward accessible quantum computing.</p>",
+          meta: { Location: "Aurora, Colorado", Focus: "Quantum ecosystem growth, job creation" } },
+        { name: "LinkedIn\nPresence", size: 7, color: "#3e80b0", category: "Outreach",
+          desc: "<p>Active on LinkedIn sharing research findings, quantum computing insights, and technical discussions. Primary publication and outreach channel given independent researcher status.</p>",
+          meta: { Topics: "Quantum research, philosophy, technical writing" } }
       ]
     }
   ]
@@ -613,11 +582,9 @@ const node = gMain.selectAll('g.node')
     event.stopPropagation();
     if (d.depth === 0) return;
 
-    // *** FIX: zoom-first behavior ***
     // If we're at root and user clicks a leaf node (inside a category),
     // navigate to the category (parent) first instead of opening detail.
     if (focus === root && d.depth >= 2) {
-      // Find the depth-1 ancestor
       let target = d;
       while (target.depth > 1) target = target.parent;
       navigateTo(target);
@@ -838,7 +805,7 @@ function showDetail(d) {
       if (typeof val === 'string' && val.startsWith('http')) {
         const a = document.createElement('a');
         a.href = val; a.target = '_blank'; a.rel = 'noopener';
-        a.textContent = val.replace(/^https?:\/\//, '').split('/')[0];
+        a.textContent = val.replace(/^https?:\/\//, '').split('/').slice(0,2).join('/');
         valEl.appendChild(a);
       } else {
         valEl.textContent = val;
